@@ -67,8 +67,17 @@ Every package shares one version, which follows [Semantic Versioning](https://se
 change or a feature raises the second number, and a fix raises the third. A version that people should try before it is
 final ends in `-preview.1` or `-rc.1`, and so on.
 
+Before the first release, an owner of the repository sets up these:
+
+- A ruleset for tags that match `v*`, which lets only maintainers create, move or delete one. The tag starts the release,
+  so without this anyone who can push could publish.
+- An environment named `release` that accepts only `v*` tags. Its secret `FEEDZ_PUBLISH_TOKEN` holds the token of the feed.
+
+For each release:
+
 1. Run `pnpm version:set <version>`, and merge that change.
-2. Run the Publish workflow by hand on `main`. It checks everything and publishes nothing.
+2. Run the Publish workflow by hand on `main`. It checks everything, including that the version is new, and publishes
+   nothing.
 3. Tag the commit on `main` as `v<version>` and push the tag. The workflow publishes every package and creates the GitHub
    release.
 4. Describe each breaking change in the release notes, and say how to update code.

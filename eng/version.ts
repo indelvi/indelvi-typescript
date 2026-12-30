@@ -1,8 +1,8 @@
 // Every package shares one version.
 //
 //   pnpm version:set 0.2.0          Writes the version into each package.json.
-//   node eng/version.ts check       Checks that they agree. With a tag, checks that it names the version and that the
-//                                   version is above every earlier release.
+//   node eng/version.ts check       Checks that they agree, and that the version is above every release so far. With a
+//                                   tag, which can exist already, also checks that it names the version.
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -28,10 +28,19 @@ export function isAfter(version: string, other: string): boolean {
   return difference !== undefined && difference > 0
 }
 
-/** Checks a tag against the version and the tags of earlier releases. */
-export function checkTag(tag: string, version: string, tags: readonly string[]): void {
-  if (tag !== `v${version}`) throw new Error(`The tag ${tag} doesn't name the version ${version}.`)
-  const later = tags.filter((other) => other !== tag).find((other) => !isAfter(version, other.slice(1)))
+/**
+ * Checks that a version can be released.
+ *
+ * @param tags - Every tag that starts with `v`. One that names no version is ignored, because it released nothing.
+ * @param tag - The tag of this release, if it exists already.
+ */
+export function checkRelease(version: string, tags: readonly string[], tag?: string): void {
+  if (tag !== undefined && tag !== `v${version}`) {
+    throw new Error(`The tag ${tag} doesn't name the version ${version}.`)
+  }
+  const later = tags
+    .filter((other) => other !== tag && VERSION.test(other.slice(1)))
+    .find((other) => !isAfter(version, other.slice(1)))
   if (later !== undefined) throw new Error(`The version ${version} isn't above the release ${later}.`)
 }
 
@@ -51,13 +60,8 @@ function check(tag: string | undefined): void {
     if (manifest.version !== version)
       throw new Error(`${manifest.name} has the version ${manifest.version}, not ${version}.`)
   }
-  if (tag !== undefined && tag !== '') {
-    checkTag(
-      tag,
-      version,
-      execFileSync('git', ['tag', '--list', 'v*'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean),
-    )
-  }
+  const tags = execFileSync('git', ['tag', '--list', 'v*'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean)
+  checkRelease(version, tags, tag === '' ? undefined : tag)
   console.log(version)
   const output = process.env['GITHUB_OUTPUT']
   if (output !== undefined) appendFileSync(output, `version=${version}\n`)

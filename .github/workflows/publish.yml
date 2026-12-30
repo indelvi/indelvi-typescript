@@ -2,8 +2,9 @@ name: Publish
 
 # Publishes every package to the Indelvi feed on feedz.io when a release tag, v<version>, is pushed. The tag must match
 # the version in package.json and be on main. Nothing is published until the full checks pass on the tagged commit. Only
-# the publish job can publish, because the release environment holds the feed's token and accepts only v* tags. A manual
-# run rehearses the release: it does the same checks and packs every package, but publishes nothing.
+# the publish job can publish, because the release environment holds the feed's token and accepts only v* tags. A ruleset
+# must let only maintainers create, move or delete those tags. CONTRIBUTING.md says how to set both up. A manual run
+# rehearses the release: it does the same checks and packs every package, but publishes nothing.
 
 on:
   push:
