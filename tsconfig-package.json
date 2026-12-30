@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // How each package in packages/ builds: ES modules and their types, from src to dist.
+  "extends": "./tsconfig-base.json",
+  "compilerOptions": {
+    "composite": true,
+    // What every browser that Vite supports by default can run, which includes isWellFormed from ES2024.
+    "lib": ["ES2023", "ES2024.String"],
+    "rootDir": "${configDir}/src",
+    "outDir": "${configDir}/dist",
+    "tsBuildInfoFile": "${configDir}/dist/.tsbuildinfo",
+    "module": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
+    // Every exported type is written out, so an API change shows in the source and not only in what a tool infers.
+    "isolatedDeclarations": true,
+    "stripInternal": true,
+    "sourceMap": true,
+    "inlineSources": true,
+    // A package uses only the language, so that it runs in every browser, in Node.js and in a worker.
+    "types": []
+  },
+  "include": ["${configDir}/src"]
+}

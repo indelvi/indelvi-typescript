@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["eng/*.ts", "eng/test/*.test.ts"],
+      "project": ["eng/**/*.ts"],
+      "ignoreDependencies": ["@arethetypeswrong/cli", "publint"]
+    },
+    "packages/*": {
+      "entry": ["test/*.test.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts"]
+    }
+  }
+}

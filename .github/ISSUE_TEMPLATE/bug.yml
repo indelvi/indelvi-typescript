@@ -1,0 +1,35 @@
+# Copied from axiotypic/standards standards/shared/files/ISSUE_TEMPLATE/bug.yml. Change it there; the check-agent-standards action fails on local edits.
+name: Bug
+description: Something does not work as it should.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Write the title as one plain sentence that names the problem. Never include secrets,
+        credentials, tokens, connection strings, or tenant and object IDs; use placeholders.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is wrong, and which components, environments and regions it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happens
+      description: What you observed, with the evidence. Keep what you suspect apart from what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Related issues, pull requests, logs or traces, as links.

@@ -1,0 +1,2 @@
+# Copied from axiotypic/standards standards/shared/files/ISSUE_TEMPLATE/config.yml. Change it there; the check-agent-standards action fails on local edits.
+blank_issues_enabled: true

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+artifacts/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+.vitest-attachments/
+__screenshots__/

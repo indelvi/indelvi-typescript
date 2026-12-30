@@ -1,0 +1,16 @@
+# Run `pnpm lint:markdown`, or `pnpm lint:markdown --fix` to correct what it can.
+globs:
+  - '**/*.md'
+gitignore: true
+ignores:
+  # One line, which names the file that holds the instructions
+  - CLAUDE.md
+  # Written by a tool
+  - packages/*/*.api.md
+  # Copied from axiotypic/standards
+  - .agents/**
+  - .claude/**
+  - .github/pull_request_template.md
+  - docs/agents/**
+config:
+  extends: .markdownlint-base.yaml

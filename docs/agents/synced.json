@@ -1,0 +1,37 @@
+{
+  "format": "agent-standards/2",
+  "tiers": [
+    {
+      "source": "axiotypic/standards",
+      "tier": "shared",
+      "order": 10,
+      "version": "v0.1.0",
+      "pin": {
+        "kind": "workflows"
+      },
+      "agentsBlock": "213cf0e8b3c5762c49862ec876e07407b4420c7ee4bab2bf785f579b62a52ace",
+      "blocks": {
+        ".editorconfig": "85232f7b6887a6de0e704fcdda6337ae034d6681a04f9770b592c6044e98cf03"
+      },
+      "files": {
+        ".agents/skills/indelvi-code-review/SKILL.md": "8815a0f5032e93f58ad9b8221d958471b3669706aa114a0f2f5225b1a4ca8775",
+        ".agents/skills/indelvi-create-issue/SKILL.md": "aba524ca773846264f162b5102cd6a36f6e577a0c437aeb0f9ae1b52426b916a",
+        ".agents/skills/indelvi-create-pr/SKILL.md": "e756fbf67c574898c6c41080caf850607568cbc8e13fc5568038d07ea10084c2",
+        ".agents/skills/indelvi-resolve-issue/SKILL.md": "721ff246530f1e884ad299f33eadea57e90ef75b6b9b2f2a359151c266d114fc",
+        ".claude/skills/indelvi-code-review/SKILL.md": "8815a0f5032e93f58ad9b8221d958471b3669706aa114a0f2f5225b1a4ca8775",
+        ".claude/skills/indelvi-create-issue/SKILL.md": "aba524ca773846264f162b5102cd6a36f6e577a0c437aeb0f9ae1b52426b916a",
+        ".claude/skills/indelvi-create-pr/SKILL.md": "e756fbf67c574898c6c41080caf850607568cbc8e13fc5568038d07ea10084c2",
+        ".claude/skills/indelvi-resolve-issue/SKILL.md": "721ff246530f1e884ad299f33eadea57e90ef75b6b9b2f2a359151c266d114fc",
+        ".github/ISSUE_TEMPLATE/bug.yml": "32533f76cc68d6fa1d6f3174762cd85737632d2dc88902de476fc2405b055346",
+        ".github/ISSUE_TEMPLATE/config.yml": "2851e1fed63c006f69f40b2c9ef0097bc15f2387781931f0acc1d4e702f1b117",
+        ".github/ISSUE_TEMPLATE/feature.yml": "12b8b64bcf02042cbdf25ef353afc32723c7295e8405a0dcce2727109083b17d",
+        ".github/ISSUE_TEMPLATE/task.yml": "1f63d8ae49b050321d15206178d349082d0c66bfea5bc41c946f8fc09b5df348",
+        ".github/pull_request_template.md": "40a1063b99c31d704268dab03ae11776427a2a8042e1c8e6bd75f8d72c433dfe",
+        ".markdownlint-base.yaml": "f0cb33519337956ef9e663f97adcc6a300d7dd682aaebeefad5d54c1d807c7ed",
+        "cspell-words.yaml": "449c8b2db04068928593c9aac158b7480b34f46e156fd4569912730fb58bb5d8",
+        "docs/agents/conventions.md": "a878eb3761ff40341b34c616e76d7fc632beffd2a307d6e3eded86b3fc01342d",
+        "docs/agents/triage-labels.md": "db9db3b04f4ed4978d658064dec6cc9cd0b23efecf840ddcd3be2c7609edc99d"
+      }
+    }
+  ]
+}

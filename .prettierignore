@@ -1,0 +1,14 @@
+# Written by a tool
+pnpm-lock.yaml
+packages/*/*.api.md
+test-data/
+# Copied from axiotypic/standards
+.agents/
+.claude/
+docs/agents/
+.github/ISSUE_TEMPLATE/
+.github/pull_request_template.md
+cspell-words.yaml
+.markdownlint-base.yaml
+# markdownlint checks these
+*.md
