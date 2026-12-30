@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/elements" },
+    { "path": "packages/observations" },
+    { "path": "tsconfig-tests.json" }
+  ]
+}

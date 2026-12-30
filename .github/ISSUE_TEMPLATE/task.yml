@@ -1,0 +1,30 @@
+# Copied from axiotypic/standards standards/shared/files/ISSUE_TEMPLATE/task.yml. Change it there; the check-agent-standards action fails on local edits.
+name: Task
+description: Work to do that is neither a bug nor a new capability.
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Write the title as one plain sentence that names the result wanted. Never include secrets,
+        credentials, tokens, connection strings, or tenant and object IDs; use placeholders.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What to do, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How a reviewer will know it is done, as a checklist.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References

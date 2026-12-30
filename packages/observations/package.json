@@ -1,0 +1,34 @@
+{
+  "name": "@indelvi/observations",
+  "version": "0.1.0",
+  "description": "Creates observations of development, and reads and writes their JSON",
+  "keywords": [
+    "development",
+    "indelvi",
+    "observations"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/indelvi/indelvi-typescript.git",
+    "directory": "packages/observations"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "dependencies": {
+    "@indelvi/elements": "workspace:^"
+  },
+  "publishConfig": {
+    "registry": "https://f.feedz.io/indelvi/indelvi-typescript/npm/"
+  }
+}

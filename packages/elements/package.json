@@ -1,0 +1,31 @@
+{
+  "name": "@indelvi/elements",
+  "version": "0.1.0",
+  "description": "Derives the identifiers of words, sentences, their meanings and checklist items",
+  "keywords": [
+    "identifiers",
+    "indelvi",
+    "language"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/indelvi/indelvi-typescript.git",
+    "directory": "packages/elements"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "publishConfig": {
+    "registry": "https://f.feedz.io/indelvi/indelvi-typescript/npm/"
+  }
+}

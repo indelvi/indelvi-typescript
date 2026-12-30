@@ -1,0 +1,20 @@
+# Copied from axiotypic/standards standards/shared/files/markdownlint-base.yaml. Change it there; the check-agent-standards action fails on local edits.
+# markdownlint's rules, which the repository's .markdownlint-cli2.yaml extends:
+#
+#   config:
+#     extends: .markdownlint-base.yaml
+#
+# That file also names what to check, and can change a rule. Every rule is on unless it is changed here.
+default: true
+# Headings use the open style, `## Title`.
+heading-style:
+  style: atx
+# The limit in .editorconfig. Tables and code cannot always wrap.
+line-length:
+  line_length: 120
+  tables: false
+  code_blocks: false
+# Reads a heading that ends in C# or F# as an unfinished closed heading. heading-style rejects closed ones.
+no-missing-space-closed-atx: false
+# How a table is aligned in the source does not change how it renders.
+table-column-style: false

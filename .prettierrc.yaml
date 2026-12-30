@@ -1,0 +1,7 @@
+# Prettier's settings, for TypeScript, JavaScript, JSON, YAML, CSS and HTML. The repository uses this file as it is, and
+# names what to leave out in .prettierignore.
+
+# The limit in .editorconfig.
+printWidth: 120
+semi: false
+singleQuote: true

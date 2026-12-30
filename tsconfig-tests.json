@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // The tests and the scripts in eng, which nothing emits.
+  "extends": "./tsconfig-base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": ["packages/*/test", "eng", "vitest.config.ts"],
+  "references": [{ "path": "packages/elements" }, { "path": "packages/observations" }]
+}

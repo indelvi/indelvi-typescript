@@ -1,0 +1,39 @@
+# Copied from axiotypic/standards standards/shared/files/ISSUE_TEMPLATE/feature.yml. Change it there; the check-agent-standards action fails on local edits.
+name: Feature
+description: A capability that does not exist yet.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Write the title as one plain sentence that names the result wanted. Never include secrets,
+        credentials, tokens, connection strings, or tenant and object IDs; use placeholders.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should be possible, and for whom.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why it is needed now, and what happens without it.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How a reviewer will know it is done, as a checklist.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
