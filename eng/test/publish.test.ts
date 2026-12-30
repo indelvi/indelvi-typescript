@@ -16,6 +16,8 @@ interface Document {
 
 // Stands in for the feed. It keeps what npm publishes, and gives it back.
 const documents = new Map<string, Document>()
+// The package that each request was for, in order.
+const requests: string[] = []
 let server: Server
 let registry: string
 let folder: string
@@ -26,11 +28,13 @@ function answer(response: ServerResponse, status: number, json: unknown): void {
 
 beforeEach(async () => {
   documents.clear()
+  requests.length = 0
   folder = mkdtempSync(join(tmpdir(), 'publish-test-'))
   server = createServer((request, response) => {
     void (async () => {
       const path = decodeURIComponent((request.url ?? '').replace('/npm/', ''))
       const body = await text(request)
+      if (path.startsWith('@')) requests.push(path)
       if (path.startsWith('-/user/')) {
         const { password } = JSON.parse(body) as { password: string }
         answer(
@@ -59,13 +63,13 @@ afterEach(() => {
   rmSync(folder, { recursive: true })
 })
 
-function pack(version: string, content: string): Archive {
-  const source = join(folder, 'package')
+function pack(version: string, content: string, name = 'one'): Archive {
+  const source = join(folder, name)
   mkdirSync(source, { recursive: true })
-  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: '@example/one', version, main: 'index.js' }))
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: `@example/${name}`, version, main: 'index.js' }))
   writeFileSync(join(source, 'index.js'), content)
   execSync(`npm pack --silent --pack-destination "${folder}"`, { cwd: source })
-  return { name: '@example/one', version, file: join(folder, `example-one-${version}.tgz`) }
+  return { name: `@example/${name}`, version, file: join(folder, `example-${name}-${version}.tgz`) }
 }
 
 test('publishes a package once', { timeout: 60_000 }, async () => {
@@ -85,6 +89,21 @@ test('publishes a package once', { timeout: 60_000 }, async () => {
 test('tags a pre-release so that an install without a version ignores it', { timeout: 60_000 }, async () => {
   await publish([pack('0.2.0-rc.1', 'export {}')], registry, 'right')
   expect(documents.get('@example/one')?.['dist-tags']).toEqual({ preview: '0.2.0-rc.1' })
+})
+
+test('publishes one package after another, and none after a failure', { timeout: 60_000 }, async () => {
+  const two = pack('0.1.0', 'export {}', 'two')
+  await publish([pack('0.1.0', 'export {}'), two], registry, 'right')
+  expect([...documents.keys()]).toEqual(['@example/one', '@example/two'])
+  expect(requests.lastIndexOf('@example/one')).toBeLessThan(requests.indexOf('@example/two'))
+
+  // The first package fails, because the feed has other contents. The second would need settings that are then deleted.
+  documents.delete('@example/two')
+  requests.length = 0
+  await expect(publish([pack('0.1.0', 'export default 1'), two], registry, 'right')).rejects.toThrow(
+    'The feed has another',
+  )
+  expect(requests).toEqual(['@example/one'])
 })
 
 test('says that the token is wrong without repeating it', async () => {

@@ -8,7 +8,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { listPackages, readManifest, root } from './workspace.ts'
 
-const VERSION = /^(\d+)\.(\d+)\.(\d+)(?:-(preview|rc)\.([1-9]\d*))?$/
+const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(preview|rc)\.([1-9]\d*))?$/
 
 /** Gets the parts of a version, in the order that compares two versions. */
 export function parseVersion(version: string): readonly number[] {

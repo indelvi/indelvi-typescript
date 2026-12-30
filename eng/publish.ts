@@ -18,24 +18,28 @@ export async function publish(archives: readonly Archive[], registry: string, pa
 
   const folder = mkdtempSync(join(tmpdir(), 'publish-'))
   const config = join(folder, 'npmrc')
+
+  async function publishArchive(archive: Archive): Promise<void> {
+    const { name, version, file } = archive
+    if (await isPublished(request, archive)) {
+      console.log(`${name} ${version} is on the feed.`)
+      return
+    }
+    const tag = version.includes('-') ? 'preview' : 'latest'
+    await promisify(exec)(
+      `npm publish "${file}" --registry "${registry}" --tag ${tag} --ignore-scripts --userconfig "${config}"`,
+      { env: { ...process.env, PUBLISH_SESSION_TOKEN: token } },
+    )
+    console.log(`Published ${name} ${version} as ${tag}.`)
+  }
+
   try {
     // npm reads the token from its environment, so the file holds no secret.
     writeFileSync(config, `${registry.replace(/^https?:/, '')}:_authToken=\${PUBLISH_SESSION_TOKEN}\n`)
-    await Promise.all(
-      archives.map(async (archive) => {
-        const { name, version, file } = archive
-        if (await isPublished(request, archive)) {
-          console.log(`${name} ${version} is on the feed.`)
-          return
-        }
-        const tag = version.includes('-') ? 'preview' : 'latest'
-        await promisify(exec)(
-          `npm publish "${file}" --registry "${registry}" --tag ${tag} --ignore-scripts --userconfig "${config}"`,
-          { env: { ...process.env, PUBLISH_SESSION_TOKEN: token } },
-        )
-        console.log(`Published ${name} ${version} as ${tag}.`)
-      }),
-    )
+    for (const archive of archives) {
+      // oxlint-disable-next-line no-await-in-loop -- One at a time, so that nothing still needs the file when it is deleted.
+      await publishArchive(archive)
+    }
   } finally {
     rmSync(folder, { recursive: true })
   }

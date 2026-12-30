@@ -17,7 +17,7 @@ test('versions are in the order that semantic versioning gives', () => {
   }
 })
 
-test.each(['1.0', 'v1.0.0', '1.0.0-beta.1', '1.0.0-rc.0', '1.0.0-rc', '1.0.0+build'])(
+test.each(['1.0', 'v1.0.0', '1.0.0-beta.1', '1.0.0-rc.0', '1.0.0-rc', '1.0.0+build', '01.2.3', '1.02.3', '1.2.03'])(
   '%s is not a version',
   (version) => {
     expect(() => parseVersion(version)).toThrow("isn't a version")
