@@ -1,4 +1,5 @@
 import { isElementId, type ChecklistItemId, type ElementId, type SentenceId, type WordId } from '@indelvi/elements'
+import { readSpeechSound } from './speech-sound.ts'
 
 /** How often a person shows a behavior. A higher number means more often. */
 export const BehaviorFrequency = { never: 0, emerging: 10, developing: 50, achieved: 90 } as const
@@ -29,7 +30,7 @@ export interface ValueTypes {
 
 /** Each kind of item that an observation can be about. */
 export interface ParameterTypes {
-  /** Symbols of the International Phonetic Alphabet, such as `t͡ʃ`. */
+  /** One to eight symbols of the International Phonetic Alphabet, such as `t͡ʃ`. */
   readonly speech_sound: string
   readonly word: WordId
   readonly sentence: SentenceId
@@ -95,10 +96,11 @@ const amount = same(
 const speechClarity = rating(SpeechClarity)
 const completeness = rating(Completeness)
 
-const speechSound = same(
-  'a speech sound of 1 to 16 characters',
-  (value) => typeof value === 'string' && value.length >= 1 && value.length <= 16,
-)
+const speechSound: Codec = {
+  expected: 'a speech sound of 1 to 8 symbols of the International Phonetic Alphabet',
+  read: readSpeechSound,
+  write: readSpeechSound,
+}
 const word = elementId('word')
 const sentence = elementId('sentence')
 const checklistItem = elementId('checklist item')

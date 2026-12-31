@@ -3,6 +3,7 @@
 Creates observations of development, and reads and writes their JSON. It is the JSON of
 [Indelvi.Observations](https://github.com/indelvi/indelvi-dotnet), the .NET library. The one dependency is
 [`@indelvi/elements`](../elements/README.md), which gives the identifiers of words and other items.
+Together they add 2.1 KB to an app after minification and gzip, and 0.5 KB of that checks speech sounds.
 
 ```ts
 import { getWordId } from '@indelvi/elements'
@@ -44,6 +45,20 @@ Each type but `count` and `amount` can also end with the kind of item that the o
 
 The numbers of a rating give its order. They are not measurements, so don't calculate an average from them.
 
+## Speech sounds
+
+A speech sound is text of one to eight symbols of the International Phonetic Alphabet, such as `t͡ʃ`. All functions
+refuse anything else.
+
+Many symbols look like another character. For example, `ɡ` (U+0261) is a symbol, and the letter `g` on a keyboard isn't.
+So let people choose a sound from a list, or show them an error before you store what they typed.
+
+A letter and its accent can be one character. The package splits them, as .NET does, so `ã` (U+00E3) becomes `a` and a
+tilde. To compare two sounds, use the `parameter` of two observations, because other text might not be split.
+
+**Include the notice.** The list of symbols is adapted from *The Unicode Cookbook for Linguists*, under CC BY 4.0. If you
+give your app to other people, include this package's [notice](THIRD-PARTY-NOTICES.txt) with its other notices.
+
 ## Times and identifiers
 
 Times are Unix times in milliseconds, as `Date.now()` gives.
@@ -61,5 +76,3 @@ if you try again, so that a service can tell a repeat from a new observation.
   when you read it, and `1.50` becomes `1.5`.
 - **JSON:** `JSON.parse` hides some things that .NET refuses: a property that occurs twice, a type that isn't the first
   property, and a whole number written as `1.0`. This package writes none of them.
-- **Speech sounds:** the package checks the length, from 1 to 16 characters. It doesn't check that each character is a
-  symbol of the International Phonetic Alphabet, so .NET can refuse a sound that this package accepts.

@@ -23,7 +23,8 @@
   },
   "files": [
     "dist",
-    "!dist/.tsbuildinfo"
+    "!dist/.tsbuildinfo",
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "dependencies": {
     "@indelvi/elements": "workspace:^"

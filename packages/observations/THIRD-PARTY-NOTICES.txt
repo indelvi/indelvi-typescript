@@ -1,0 +1,22 @@
+Third-party notices for @indelvi/observations
+
+This package includes material adapted from the work below, under the license given here.
+
+================================================================================
+The Unicode Cookbook for Linguists
+https://github.com/unicode-cookbook/cookbook
+
+Files:
+- dist/speech-sound.js
+
+Steven Moran & Michael Cysouw. 2018. The Unicode Cookbook for Linguists: Managing writing
+systems using orthography profiles (Translation and Multilingual Natural Language Processing 10).
+Berlin: Language Science Press. https://langsci-press.org/catalog/book/176
+
+Copyright (c) 2018 Steven Moran and Michael Cysouw
+
+Licensed under the Creative Commons Attribution 4.0 International License:
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: the characters of the strict International Phonetic Alphabet were rewritten as a JavaScript
+constant.

@@ -39,4 +39,4 @@ All packages share one version. If you use several, give them all the same versi
 ## Contribute
 
 See the [contributor guide](CONTRIBUTING.md) and the [security policy](SECURITY.md). The code has the
-[MIT license](LICENSE).
+[MIT license](LICENSE). A package with material from someone else also has a `THIRD-PARTY-NOTICES.txt`.

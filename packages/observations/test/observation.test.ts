@@ -54,6 +54,23 @@ describe('creates', () => {
   })
 })
 
+describe('a speech sound', () => {
+  const sound = { type: 'binary_speech_sound', measureId, value: true } as const
+
+  test('has its standard characters, in the observation and in its JSON', () => {
+    const observation = createObservation({ ...sound, parameter: '\u00e3' }, now)
+    expect(observation.parameter).toBe('a\u0303')
+    expect(writeObservation({ ...observation, parameter: '\u00e3' }).p).toBe('a\u0303')
+    expect(readObservation({ ...writeObservation(observation), p: '\u00e3' })).toEqual(observation)
+  })
+
+  // In order: the letter g of a keyboard, no text, nine symbols and half of a surrogate pair.
+  test.each(['g', '', 'ppppppppp', '\ud835'])('is refused as %j, with no word of what it was', (parameter) => {
+    const message = '"parameter": expected a speech sound of 1 to 8 symbols of the International Phonetic Alphabet.'
+    expect(() => createObservation({ ...sound, parameter }, now)).toThrow(new ObservationError(message))
+  })
+})
+
 test('an earlier observation keeps its two times in JSON', () => {
   const observation = createObservation({ ...clear, time: now - MINUTE }, now)
   const json = JSON.stringify(writeObservation(observation))
