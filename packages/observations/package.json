@@ -1,6 +1,6 @@
 {
   "name": "@indelvi/observations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Creates observations of development, and reads and writes their JSON",
   "keywords": [
     "development",
