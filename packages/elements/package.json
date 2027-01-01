@@ -1,6 +1,6 @@
 {
   "name": "@indelvi/elements",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Derives the identifiers of words, sentences, their meanings and checklist items",
   "keywords": [
     "identifiers",
