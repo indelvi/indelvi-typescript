@@ -19,7 +19,8 @@
     "lint:unused": "knip",
     "test": "vitest run --project node",
     "test:browsers": "vitest run --project browsers",
-    "test-data": "dotnet run --file eng/test-data/record.cs",
+    "test-data": "node eng/test-data.ts",
+    "test-data:recorded": "dotnet run --file eng/test-data/record.cs",
     "version:set": "node eng/version.ts set"
   },
   "devDependencies": {

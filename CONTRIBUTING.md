@@ -47,13 +47,26 @@ pnpm check
 
 ## Test data from .NET
 
-The published .NET packages wrote the files in `test-data/indelvi-dotnet`, and each file names the version. To add a case
-or move to a newer version, change `eng/test-data/record.cs`, then run it. It needs the .NET 11 SDK, which nothing else
-here does:
+`test-data/indelvi-dotnet` holds cases that the libraries in every language share, and `source.json` names the commit that
+they come from. To change a case, change it in indelvi-dotnet first. After it merges, copy the files from a checkout of
+that repository:
 
 ```shell
-pnpm test-data
+pnpm test-data ../indelvi-dotnet origin/main
 ```
+
+`test-data/recorded` holds what the published .NET packages do in cases that the shared files leave out, and each file
+names the version. To add a case or move to a newer version, change `eng/test-data/record.cs`, then run it. It needs the
+.NET 11 SDK, which nothing else here does:
+
+```shell
+pnpm test-data:recorded
+```
+
+If the shared files gain a case that is also recorded, remove the recorded one.
+
+The list of symbols in `speech-sounds.json` is under CC BY 4.0. Its notice is
+[THIRD-PARTY-NOTICES.txt](packages/observations/THIRD-PARTY-NOTICES.txt).
 
 ## Add a package
 
