@@ -10,13 +10,14 @@ using Axiotypic;
 using Axiotypic.Globalization;
 using Indelvi.Elements;
 using Indelvi.Observations;
+using Indelvi.Speech;
 
 const string Source = "Indelvi.Elements.Observations 0.7.0";
 const string Folder = "test-data/indelvi-dotnet";
 const ulong First = LanguageIds.MinIdValue;
 const ulong Last = LanguageIds.MaxIdValue;
 
-var encoder = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+var readable = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 WriteFile("elements.json", new()
 {
@@ -29,6 +30,12 @@ WriteFile("elements.json", new()
     ["hashes"] = Hashes(),
 });
 WriteFile("observations.json", new() { ["cases"] = Observations() });
+
+// Many symbols look like another character, so this file escapes them.
+WriteFile(
+    "speech-sounds.json",
+    new() { ["characters"] = SpeechCharacters(), ["texts"] = SpeechTexts() },
+    JsonSerializerOptions.Default);
 
 // The identifier, or null where .NET refuses the input.
 static ulong? Try(Func<ulong> derive)
@@ -307,14 +314,50 @@ static IEnumerable<object> Observations()
     }
 }
 
+// Every character that .NET reads as a speech sound on its own. It refuses the rest of the basic plane.
+static IEnumerable<object> SpeechCharacters()
+{
+    return Enumerable.Range(0, char.MaxValue + 1)
+        .Select(c => ReadSpeechSound(((char)c).ToString()))
+        .Where(x => x.Sound is not null)
+        .Select(x => new { text = x.Text, sound = x.Sound });
+}
+
+// Combinations of characters that .NET has to split or join: all the short ones, and some longer ones.
+static IEnumerable<object> SpeechTexts()
+{
+    string[] parts = ["p", "c", "\u00e7", "\u0327", "\u0334", "\u0325", "\u00e3"];
+    var pairs = parts.SelectMany(_ => parts, (a, b) => a + b).ToList();
+    var triples = pairs.SelectMany(_ => parts, (a, b) => a + b);
+
+    // Nearly all of these are valid, so that most of the longer texts are refused only for their length, if at all.
+    string[] sounds =
+    [
+        "p", "\u00e7", "c\u0327", "c\u0334\u0327", "\u00e3", "\u00e3\u0325", "a\u0303", "\u1e4f", "t\u0361\u0283", "\u0261",
+        "\u02c8", "\u02d0", " ", "\u1e09",
+    ];
+    var random = new Random(1);
+    var longer = Enumerable.Range(0, 400).Select(_ => string.Concat(random.GetItems(sounds, random.Next(2, 9))));
+
+    return pairs.Concat(triples).Concat(longer).Distinct()
+        .Select(ReadSpeechSound)
+        .Select(x => new { text = x.Text, sound = x.Sound });
+}
+
+// The sound is null where .NET refuses the text.
+static (string Text, string? Sound) ReadSpeechSound(string text)
+{
+    return (text, SpeechSound.TryParse(text, out var sound) ? sound.ToString() : null);
+}
+
 // Writes one item a line, so that a change shows as the lines that differ.
-void WriteFile(string name, Dictionary<string, IEnumerable<object>> sections)
+void WriteFile(string name, Dictionary<string, IEnumerable<object>> sections, JsonSerializerOptions? options = null)
 {
     var text = new StringBuilder($"{{\n  \"source\": \"{Source}\"");
     foreach (var (section, items) in sections)
     {
         _ = text.Append($",\n  \"{section}\": [\n    ")
-            .AppendJoin(",\n    ", items.Select(item => JsonSerializer.Serialize(item, encoder)))
+            .AppendJoin(",\n    ", items.Select(item => JsonSerializer.Serialize(item, options ?? readable)))
             .Append("\n  ]");
     }
 

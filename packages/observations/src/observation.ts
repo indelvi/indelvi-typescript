@@ -80,8 +80,9 @@ export function createObservation<T extends MeasureType>(
     time: answer.time ?? now,
     ...(answer.time !== undefined && { recorded: now }),
   }
-  writeObservation(observation as unknown as Observation)
-  return observation
+  // The JSON has a speech sound in its standard characters. The observation needs the same ones.
+  const { p } = writeObservation(observation as unknown as Observation)
+  return { ...observation, ...(p !== undefined && { parameter: p }) }
 }
 
 /**
