@@ -1,6 +1,6 @@
-// Checks that this package derives the identifiers that .NET does.
+// Checks that this package derives the identifiers that .NET does, for text that the shared cases leave out.
 import { describe, expect, test } from 'vitest'
-import data from '../../../test-data/indelvi-dotnet/elements.json' with { type: 'json' }
+import data from '../../../test-data/recorded/elements.json' with { type: 'json' }
 import {
   getChecklistItemId,
   getSentenceId,

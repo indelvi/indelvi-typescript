@@ -74,5 +74,6 @@ if you try again, so that a service can tell a repeat from a new observation.
 
 - **Amounts:** JavaScript rounds a number to about 16 digits, and .NET keeps 28. An amount that needs more digits changes
   when you read it, and `1.50` becomes `1.5`.
-- **JSON:** `JSON.parse` hides some things that .NET refuses: a property that occurs twice, a type that isn't the first
-  property, and a whole number written as `1.0`. This package writes none of them.
+- **JSON:** `JSON.parse` hides some things that .NET refuses, so this package accepts them: a property that occurs twice,
+  of which the last counts, a type that isn't the first property, and a whole number written as `1.0`. This package
+  writes none of them.

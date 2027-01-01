@@ -32,8 +32,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It has the commands and the rules
 - **Check your work:** run `pnpm check`. If you changed what a package does, also run `pnpm test:browsers`.
 - **Public API:** run `pnpm api` after a change to what a package exports, and commit the `.api.md` file.
 - **Same behavior as .NET:** a package gives the same results as its counterpart in
-  [indelvi-dotnet](https://github.com/indelvi/indelvi-dotnet). Test it with the data in `test-data/`, which the .NET
-  packages wrote. Do not edit those files by hand.
+  [indelvi-dotnet](https://github.com/indelvi/indelvi-dotnet). Test it with the data in `test-data/`, which comes
+  from there. Do not edit those files by hand.
 - **Identifiers:** applications store them, so a change must never give a different one.
 - **Dependencies:** a package has none at run time but the others here, unless a maintainer agrees. Put every version in
   the catalog in `pnpm-workspace.yaml`.
